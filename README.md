@@ -4,7 +4,7 @@ A collection of Python projects showcasing web applications, desktop apps, and g
 
 ## Overview
 
-Simple-Web currently contains six projects:
+Simple-Web currently contains seven projects:
 
 1. **3D Flight Simulator** — A realistic flight simulator with aircraft physics.
 2. **PyChromium Browser** — A multi-tab desktop browser built with PyQt5 and Chromium.
@@ -12,6 +12,7 @@ Simple-Web currently contains six projects:
 4. **GPS Tracker** — An interactive browser-based real-time location tracker.
 5. **AI Chatbot** — A local chatbot powered by Ollama and the OpenAI-compatible API.
 6. **Simple Website** — A Flask project hub linking to the repository projects.
+7. **CastDeck** — A local casting controller for Google Cast devices and Windows Miracast.
 
 ## Projects
 
@@ -106,6 +107,33 @@ python website.py
 
 The hub automatically opens at `http://localhost:5000`.
 
+### 📺 CastDeck (`casting_app.py`)
+
+A local Flask controller with separate Miracast and Google Cast tabs. Google Cast discovers devices on your network, casts direct media URLs, and controls playback and volume. On Windows, the Miracast tab's connect button opens the Windows wireless display picker with Win+K; Windows manages discovery, pairing, and desktop projection.
+
+```bash
+pip install Flask PyChromecast
+python casting_app.py
+```
+
+Open `http://127.0.0.1:5002`. Your Chromecast and the media URL must be reachable on the network. Miracast requires compatible Windows hardware and a compatible display; select the display in the Windows picker opened by the Miracast connect button.
+
+#### Casting music from your PC
+
+Google Cast needs a direct media-file URL, not a Spotify/YouTube page or a file path that exists only on your PC. To temporarily share music you own from Windows:
+
+1. Keep the PC and Chromecast on the same trusted Wi-Fi network. In PowerShell, share your Music folder:
+
+   ```powershell
+   py -m http.server 8000 --directory "$HOME\Music"
+   ```
+
+2. Run `ipconfig` in another PowerShell window and find the PC's **IPv4 Address**.
+3. In CastDeck's **Cast by Google** tab, connect to the Chromecast and enter `http://<PC-IPv4-address>:8000/<filename>.mp3`, replacing the address and filename. For example: `http://192.168.1.23:8000/song.mp3`.
+4. Click **Cast**. If Windows Firewall prompts, allow access on **Private networks only**. Press `Ctrl+C` in the PowerShell window serving the files when finished.
+
+The Chromecast must be able to reach the PC over the local network. The temporary server shares files in the selected folder to devices on that network, so use it only on a trusted network and stop it when you are done.
+
 ## Installation
 
 Clone the repository:
@@ -139,6 +167,9 @@ python gps.py
 
 # AI Chatbot
 python ai_chatbot.py
+
+# CastDeck
+python casting_app.py
 ```
 
 Only run one server-based project at a time when using the same port. Stop the current server with `Ctrl+C` before starting another one.

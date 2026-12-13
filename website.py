@@ -45,6 +45,14 @@ PROJECTS = [
         "file": "ai_chatbot.py",
     },
     {
+        "icon": "📺",
+        "name": "CastDeck",
+        "description": "Use separate Miracast and Google Cast tabs. Discover and control Google Cast devices, or open Windows' wireless display picker for Miracast.",
+        "kind": "Web app",
+        "command": "python casting_app.py",
+        "file": "casting_app.py",
+    },
+    {
         "icon": "🎨",
 
         "name": "Simple Website",
