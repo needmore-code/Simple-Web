@@ -53,6 +53,14 @@ PROJECTS = [
         "file": "casting_app.py",
     },
     {
+        "icon": "🛟",
+        "name": "Remote Support",
+        "description": "Start a consent-based Windows Quick Assist session using a temporary code and on-device approval.",
+        "kind": "Web app",
+        "command": "python remote_support.py",
+        "file": "remote_support.py",
+    },
+    {
         "icon": "🎨",
 
         "name": "Simple Website",

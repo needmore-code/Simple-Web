@@ -134,6 +134,17 @@ Google Cast needs a direct media-file URL, not a Spotify/YouTube page or a file 
 
 The Chromecast must be able to reach the PC over the local network. The temporary server shares files in the selected folder to devices on that network, so use it only on a trusted network and stop it when you are done.
 
+### 🛟 Remote Support (`remote_support.py`)
+
+A local launcher for Windows Quick Assist. The helper shares a temporary security code, and the person receiving help must enter it and approve the session on their device. This uses Microsoft's built-in support flow rather than connecting to devices by IP address.
+
+```bash
+pip install Flask
+python remote_support.py
+```
+
+Open the launcher on each Windows device. Quick Assist must be available on both devices, and the person receiving help must approve the request before the session starts.
+
 ## Installation
 
 Clone the repository:
@@ -170,6 +181,9 @@ python ai_chatbot.py
 
 # CastDeck
 python casting_app.py
+
+# Remote Support
+python remote_support.py
 ```
 
 Only run one server-based project at a time when using the same port. Stop the current server with `Ctrl+C` before starting another one.
