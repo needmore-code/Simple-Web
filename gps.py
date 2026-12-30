@@ -1,3 +1,12 @@
+from pycloudflared import try_cloudflare
+
+PORT = 5000  
+
+tunnel_url = try_cloudflare(port=PORT)
+print("Cloudflare HTTPS Link:", tunnel_url.tunnel)
+
+app.run(host="0.0.0.0", port=PORT)
+
 from flask import Flask, render_template_string
 
 app = Flask(__name__)

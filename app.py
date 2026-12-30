@@ -1,6 +1,16 @@
-import sqlite3
-from datetime import datetime
+from pycloudflared import try_cloudflare
 
+PORT = 5000
+
+tunnel_url = try_cloudflare(port=PORT)
+print("HTTPS Link:", tunnel_url.tunnel)
+
+app.run(host="0.0.0.0", port=PORT)
+import re
+import subprocess
+import threading
+from datetime import datetime
+from pycloudflared import try_cloudflare
 from flask import (
     Flask,
     g,
@@ -1142,10 +1152,17 @@ if __name__ == "__main__":
     with app.app_context():
         init_db()
 
+    PORT = 5000
+
+    tunnel_url = try_cloudflare(port=PORT)
+    print("\n>>> OPEN THIS HTTPS LINK:", tunnel_url.tunnel, "<<<\n")
+
     socketio.run(
         app,
         host="0.0.0.0",
-        port=5000,
+        port=PORT,
         debug=True,
+        use_reloader=False,
         allow_unsafe_werkzeug=True,
     )
+

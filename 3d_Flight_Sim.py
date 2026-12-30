@@ -346,7 +346,4 @@ def main():
         clock.tick(60)
     pygame.quit()
     sys.exit(0)
-
-
-if __name__ == "__main__":
-    main()
+if __name__ =
